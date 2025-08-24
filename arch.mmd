@@ -1,0 +1,14 @@
+flowchart TD
+    A[Discord Guild] --> B[Portia Orchestrator]
+    B --> C[GitHub Tools]
+    B --> D{Clarification Needed?}
+    D -- Yes --> E[Create Clarification Thread]
+    E --> F[Gather User Replies]
+    F --> G[Gemini Summarizer]
+    G --> D
+    D -- No --> H[Final Output]
+    H --> I[Discord Message]
+    B --> J[MongoDB]
+    E --> J
+    F --> J
+    J --> B

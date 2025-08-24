@@ -1,0 +1,19 @@
+{
+    "id": "plan-162dffc8-d430-49a8-a5f3-084acd4141ac",
+    "plan_context": {
+        "query": "Give me a list of bug labelled issues in the github repo: Njan-Sony/comingsoon-technopreneur",
+        "tool_ids": [
+            "list_repo_issues"
+        ]
+    },
+    "steps": [
+        {
+            "task": "List all issues with the label 'bug' in the github repo: Njan-Sony/comingsoon-technopreneur",
+            "inputs": [],
+            "tool_id": "list_repo_issues",
+            "output": "$bug_issues",
+            "condition": "None"
+        }
+    ],
+    "plan_inputs": []
+}

@@ -1,0 +1,472 @@
+{
+  "portia:slack:bot:list_conversation_ids": {
+    "id": "portia:slack:bot:list_conversation_ids",
+    "name": "Portia List Slack Conversation IDs",
+    "description": "List all conversations meta information only without comments in the slack workspace. This tool should be used when you need to make api calls to other slack apis that require a conversation or channel id. DOES NOT RETURN MESSAGES, CONVERSATION HISTORY, OR USER IDS.",
+    "output_schema": [
+      "Portia_List_Slack_Conversation_IDs() -> dict",
+      "dict: Conversation meta information: Name, ID, and Type"
+    ],
+    "summarize": false
+  },
+  "portia:slack:bot:list_user_ids": {
+    "id": "portia:slack:bot:list_user_ids",
+    "name": "Portia List Slack User IDs",
+    "description": "List all users in the slack workspace. Returns user meta information: Name, ID, and Email. This tool should be used when you need to make api calls to other slack apis that require a user ID.",
+    "output_schema": [
+      "Portia_List_Slack_User_IDs() -> dict",
+      "dict: User meta information: Name, ID, and Email"
+    ],
+    "summarize": false
+  },
+  "portia:slack:bot:send_message": {
+    "id": "portia:slack:bot:send_message",
+    "name": "Portia Send Slack Message",
+    "description": "Send a message to a specific Slack channel or user by ID. Requires an ID provided by other tools.",
+    "output_schema": [
+      "Portia_Send_Slack_Message(target_id: 'string', message: 'string') -> dict",
+      "dict: Output of the message sent"
+    ],
+    "summarize": false
+  },
+  "portia:google:docs:get_document": {
+    "id": "portia:google:docs:get_document",
+    "name": "Portia Google Docs Get Document Tool",
+    "description": "Get a document from Google Docs in plain text format by ID. The GoogleDriveSearchTool should be used to search for a document by name if an ID is not known.",
+    "output_schema": [
+      "Portia_Google_Docs_Get_Document_Tool(document_id: 'string') -> str",
+      "str: The content of the document in plain text format."
+    ],
+    "summarize": false
+  },
+  "portia:google:docs:get_structured_document": {
+    "id": "portia:google:docs:get_structured_document",
+    "name": "Portia Google Docs Get Structured Document Tool",
+    "description": "Get a document from Google Docs in a machine readable format. Do not use unless you really need a structured document.",
+    "output_schema": [
+      "Portia_Google_Docs_Get_Structured_Document_Tool(document_id: 'string') -> dict",
+      "dict: Containing information about the document in a structured format. Includes title, a structured body and other metadata like file type"
+    ],
+    "summarize": false
+  },
+  "portia:google:drive:search": {
+    "id": "portia:google:drive:search",
+    "name": "Portia Google Drive Search Tool",
+    "description": "Search for files and folders in Google Drive. Google Drive stores proprietary files like Google Docs, Sheets, and Slides. It also stores regular files like PDFs, images, and videos or even files from other apps like Microsoft docx, xlsx, pptx, etc. Use this tool to search for files using a search query. This tool should be used to resolve name / file descriptions into concrete file IDs for other Google tools to use when needed.",
+    "output_schema": [
+      "Portia_Google_Drive_Search_Tool(query: 'string') -> dict",
+      "dict: Dictionary containing the results of the Google Drive search. Each file result includes metadata like name, id, mimeType and more."
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:check_availability": {
+    "id": "portia:google:gcalendar:check_availability",
+    "name": "Portia Google Calendar Check Availability Tool",
+    "description": "Checks the availability of this authenticated user for a given time range. DO NOT use this to validate availability of people the user wants to meet with. DO NOT use this unless the user specifically asks for availability checking (e.g. 'find when I am free'). Either the day, end_time, or start_time must be provided.",
+    "output_schema": [
+      "Portia_Google_Calendar_Check_Availability_Tool() -> list[dict]",
+      "Returns a list of times when the user is available. An empty list means the user is unavailable."
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:create_event": {
+    "id": "portia:google:gcalendar:create_event",
+    "name": "Portia Google Calendar Create Event Tool",
+    "description": "Creates a Google Calendar event. DO NOT call the availability tool first unless explicitly asked.",
+    "output_schema": [
+      "Portia_Google_Calendar_Create_Event_Tool(event_title: 'string', start_time: 'string', end_time: 'string', event_description: 'string', attendees: 'array') -> dict",
+      "dict: Output of the tool"
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:delete_event": {
+    "id": "portia:google:gcalendar:delete_event",
+    "name": "Portia Google Calendar Delete Event Tool",
+    "description": "Deletes the Google Calendar event associated with the ID.",
+    "output_schema": [
+      "Portia_Google_Calendar_Delete_Event_Tool(event_id: 'string') -> dict",
+      "dict: Output of the tool"
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:get_event_details": {
+    "id": "portia:google:gcalendar:get_event_details",
+    "name": "Portia Google Calendar Get Events Details Tool",
+    "description": "Gets a Google Calendar event using an event ID.",
+    "output_schema": [
+      "Portia_Google_Calendar_Get_Events_Details_Tool(event_id: 'string') -> dict",
+      "A dictionary containing information about a single calendar event"
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:get_events_by_properties": {
+    "id": "portia:google:gcalendar:get_events_by_properties",
+    "name": "Portia Google Calendar Get Events By Properties Tool",
+    "description": "Gets Google Calendar events by provided properties, returning matching event details.",
+    "output_schema": [
+      "Portia_Google_Calendar_Get_Events_By_Properties_Tool(attendees: 'array', max_results: 'integer') -> list[dict]",
+      "A list of dictionaries containing information about matching calendar events"
+    ],
+    "summarize": true
+  },
+  "portia:google:gcalendar:modify_event": {
+    "id": "portia:google:gcalendar:modify_event",
+    "name": "Portia Google Calendar Modify Event Tool",
+    "description": "Modifies an existing Google Calendar event by ID.",
+    "output_schema": [
+      "Portia_Google_Calendar_Modify_Event_Tool(event_id: 'string') -> dict",
+      "dict: Output of the tool"
+    ],
+    "summarize": true
+  },
+  "portia:github: :list_repos": {
+    "id": "portia:github: :list_repos",
+    "name": "Portia List GitHub Repositories",
+    "description": "Lists all public repositories for a GitHub organization.",
+    "output_schema": [
+      "Portia_List_GitHub_Repositories(org: 'string') -> list",
+      "A list of public repositories."
+    ],
+    "summarize": false
+  },
+  "portia:github: :search_repos": {
+    "id": "portia:github: :search_repos",
+    "name": "Portia Search GitHub Repositories",
+    "description": "Searches all public repositories for a specific term.",
+    "output_schema": [
+      "Portia_Search_GitHub_Repositories(search_term: 'string') -> list",
+      "A list of public repositories that match."
+    ],
+    "summarize": false
+  },
+  "portia:github: :star_repo": {
+    "id": "portia:github: :star_repo",
+    "name": "Portia Star GitHub Repository",
+    "description": "Stars a GitHub repository.",
+    "output_schema": [
+      "Portia_Star_GitHub_Repository(repo: 'string') -> str",
+      "A string indicating successful starring"
+    ],
+    "summarize": false
+  },
+  "portia:google:gmail:draft_email": {
+    "id": "portia:google:gmail:draft_email",
+    "name": "Portia Google Draft Email Tool",
+    "description": "Drafts an email for the recipients indicated.",
+    "output_schema": [
+      "Portia_Google_Draft_Email_Tool(recipients: 'array', email_title: 'string', email_body: 'string') -> dict",
+      "dict: Output of the email drafted"
+    ],
+    "summarize": true
+  },
+  "portia:google:gmail:search_email": {
+    "id": "portia:google:gmail:search_email",
+    "name": "Portia Google Search Email Tool",
+    "description": "Searches for emails and drafts in the user's inbox matching a query.",
+    "output_schema": [
+      "Portia_Google_Search_Email_Tool(query: 'string') -> list[dict]",
+      "List of emails with keys: from, to, subject, date, body, id"
+    ],
+    "summarize": false
+  },
+  "portia:google:gmail:send_draft_email": {
+    "id": "portia:google:gmail:send_draft_email",
+    "name": "Portia Google Send Draft Email Tool",
+    "description": "Sends a previously drafted email (needs draft id).",
+    "output_schema": [
+      "Portia_Google_Send_Draft_Email_Tool(draft_id: 'string') -> str",
+      "str: ID of the email sent"
+    ],
+    "summarize": false
+  },
+  "portia:google:gmail:send_email": {
+    "id": "portia:google:gmail:send_email",
+    "name": "Portia Google Send Email Tool",
+    "description": "Sends an email to the recipients indicated.",
+    "output_schema": [
+      "Portia_Google_Send_Email_Tool(recipients: 'array', email_title: 'string', email_body: 'string') -> dict",
+      "dict: Output of the email sent"
+    ],
+    "summarize": false
+  },
+  "portia:google:sheets:get_spreadsheet": {
+    "id": "portia:google:sheets:get_spreadsheet",
+    "name": "Portia Google Sheets Get Spreadsheet Tool",
+    "description": "Gets the content of a spreadsheet from Google Sheets by ID.",
+    "output_schema": [
+      "Portia_Google_Sheets_Get_Spreadsheet_Tool(spreadsheet_id: 'string') -> dict",
+      "Structured content by sheet with rows and cell data"
+    ],
+    "summarize": false
+  },
+  "portia:tavily: :search": {
+    "id": "portia:tavily: :search",
+    "name": "Portia Search Tool",
+    "description": "Searches the internet (using Tavily) to find answers to the provided search query.",
+    "output_schema": [
+      "Portia_Search_Tool(search_query: 'string') -> str",
+      "str: output of the search results"
+    ],
+    "summarize": false
+  },
+  "portia:slack:user:conversation_history": {
+    "id": "portia:slack:user:conversation_history",
+    "name": "Portia Get Slack Conversation History",
+    "description": "Get the conversation history for a given channel by channel id.",
+    "output_schema": [
+      "Portia_Get_Slack_Conversation_History(channel_id: 'string', limit: 'integer') -> dict",
+      "dict: Messages with text, user, and replies"
+    ],
+    "summarize": false
+  },
+  "portia:slack:user:find_message": {
+    "id": "portia:slack:user:find_message",
+    "name": "Portia Find Slack Message",
+    "description": "Search for a message in a Slack channel or chat.",
+    "output_schema": [
+      "Portia_Find_Slack_Message(target: 'string', query: 'string') -> dict",
+      "dict: Output of the messages found"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:search_articles": {
+    "id": "portia:zendesk:help_center:search_articles",
+    "name": "Zendesk Article Search Tool",
+    "description": "Returns up to 25 articles relevant to the search query.",
+    "output_schema": [
+      "Zendesk_Article_Search_Tool(query: 'string') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:create_article_comments": {
+    "id": "portia:zendesk:help_center:create_article_comments",
+    "name": "Zendesk Create Article Comments Tool",
+    "description": "Create a comment on a Zendesk article.",
+    "output_schema": [
+      "Zendesk_Create_Article_Comments_Tool(article_id: 'integer', locale: 'string', comment: 'string') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:list_article_comments": {
+    "id": "portia:zendesk:help_center:list_article_comments",
+    "name": "Zendesk List Article Comments Tool",
+    "description": "Returns up to 100 comments made by all users on a specific article.",
+    "output_schema": [
+      "Zendesk_List_Article_Comments_Tool(article_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:show_article": {
+    "id": "portia:zendesk:help_center:show_article",
+    "name": "Zendesk Show Article Tool",
+    "description": "Shows the properties of a Zendesk article.",
+    "output_schema": [
+      "Zendesk_Show_Article_Tool(article_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:groups:list_groups_for_user": {
+    "id": "portia:zendesk:groups:list_groups_for_user",
+    "name": "Portia Zendesk List Groups For User Tool",
+    "description": "Returns a list of groups that a user (Agent or Admin) is a member of (max 100).",
+    "output_schema": [
+      "Portia_Zendesk_List_Groups_For_User_Tool(user_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:organizations:search": {
+    "id": "portia:zendesk:organizations:search",
+    "name": "Portia Zendesk Search Organizations Tool",
+    "description": "Retrieves a list of organizations in Zendesk matching the query.",
+    "output_schema": [
+      "Portia_Zendesk_Search_Organizations_Tool(query: 'string') -> application/json",
+      "application/json: Payload with list of organizations"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:organizations:show": {
+    "id": "portia:zendesk:organizations:show",
+    "name": "Portia Zendesk Show Organization Tool",
+    "description": "Gets information about a specific organization in Zendesk.",
+    "output_schema": [
+      "Portia_Zendesk_Show_Organization_Tool(organization_id: 'integer') -> application/json",
+      "application/json: Payload with organization info"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:list_post_comments": {
+    "id": "portia:zendesk:help_center:list_post_comments",
+    "name": "Zendesk List Post Comments Tool",
+    "description": "Lists all comments on a specific post.",
+    "output_schema": [
+      "Zendesk_List_Post_Comments_Tool(post_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:show_post": {
+    "id": "portia:zendesk:help_center:show_post",
+    "name": "Zendesk Show Post Tool",
+    "description": "Gets information about a given post.",
+    "output_schema": [
+      "Zendesk_Show_Post_Tool(post_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:requests:list_comments": {
+    "id": "portia:zendesk:requests:list_comments",
+    "name": "Portia Zendesk List Request Comments Tool",
+    "description": "Lists comments on a Zendesk request (max 100).",
+    "output_schema": [
+      "Portia_Zendesk_List_Request_Comments_Tool(request_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:requests:show_comment": {
+    "id": "portia:zendesk:requests:show_comment",
+    "name": "Portia Zendesk Show RequestComment Tool",
+    "description": "Retrieves information about a specific comment on a request in Zendesk.",
+    "output_schema": [
+      "Portia_Zendesk_Show_RequestComment_Tool(request_id: 'integer', ticket_comment_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:requests:search": {
+    "id": "portia:zendesk:requests:search",
+    "name": "Portia Zendesk Search Requests Tool",
+    "description": "Search for requests in Zendesk (max 100).",
+    "output_schema": [
+      "Portia_Zendesk_Search_Requests_Tool(query: 'string') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:requests:show": {
+    "id": "portia:zendesk:requests:show",
+    "name": "Portia Zendesk Show Request Tool",
+    "description": "Retrieves information about a specific request in Zendesk.",
+    "output_schema": [
+      "Portia_Zendesk_Show_Request_Tool(request_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:list_articles_by_section": {
+    "id": "portia:zendesk:help_center:list_articles_by_section",
+    "name": "Zendesk List Articles By Section Tool",
+    "description": "Lists all articles in a given section of the Zendesk Help Center.",
+    "output_schema": [
+      "Zendesk_List_Articles_By_Section_Tool(section_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:help_center:show_section": {
+    "id": "portia:zendesk:help_center:show_section",
+    "name": "Zendesk Show Section Tool",
+    "description": "Returns a section of the Zendesk Help Center articles.",
+    "output_schema": [
+      "Zendesk_Show_Section_Tool(section_id: 'integer') -> application/json",
+      "application/json: Payload from API"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:count_comments": {
+    "id": "portia:zendesk:tickets:count_comments",
+    "name": "Zendesk Count Ticket Comments Tool",
+    "description": "Returns an approximate count of the comments added to the ticket.",
+    "output_schema": [
+      "Zendesk_Count_Ticket_Comments_Tool(ticket_id: 'integer') -> application/json",
+      "application/json: Payload with approximate comment count"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:list_comments": {
+    "id": "portia:zendesk:tickets:list_comments",
+    "name": "Zendesk List Ticket Comments Tool",
+    "description": "Returns the comments added to the ticket.",
+    "output_schema": [
+      "Zendesk_List_Ticket_Comments_Tool(ticket_id: 'integer') -> application/json",
+      "application/json: Payload list of comments"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:count": {
+    "id": "portia:zendesk:tickets:count",
+    "name": "Portia Zendesk Count Tickets Tool",
+    "description": "Returns an approximate count of tickets in the account.",
+    "output_schema": [
+      "Portia_Zendesk_Count_Tickets_Tool() -> application/json",
+      "application/json: Payload with approximate ticket count"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:create": {
+    "id": "portia:zendesk:tickets:create",
+    "name": "Zendesk Create Ticket Tool",
+    "description": "Create a Zendesk Ticket with subject and description.",
+    "output_schema": [
+      "Zendesk_Create_Ticket_Tool(subject: 'string', description: 'string') -> application/json",
+      "application/json: Created ticket data"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:show_metrics": {
+    "id": "portia:zendesk:tickets:show_metrics",
+    "name": "Zendesk Show Ticket Metrics Tool",
+    "description": "Returns performance metrics for a specific ticket.",
+    "output_schema": [
+      "Zendesk_Show_Ticket_Metrics_Tool(ticket_id: 'string') -> application/json",
+      "application/json: Ticket metrics payload"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:show": {
+    "id": "portia:zendesk:tickets:show",
+    "name": "Portia Zendesk Show Ticket Tool",
+    "description": "Returns ticket properties (not comments).",
+    "output_schema": [
+      "Portia_Zendesk_Show_Ticket_Tool(ticket_id: 'integer') -> application/json",
+      "application/json: Ticket properties payload"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:tickets:update": {
+    "id": "portia:zendesk:tickets:update",
+    "name": "Zendesk Update Ticket Tool",
+    "description": "Updates an existing ticket with provided details.",
+    "output_schema": [
+      "Zendesk_Update_Ticket_Tool(ticket_id: 'integer') -> application/json",
+      "application/json: Updated ticket data"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:users:search": {
+    "id": "portia:zendesk:users:search",
+    "name": "Zendesk Search Users Tool",
+    "description": "Returns users who meet the search criteria (max 100).",
+    "output_schema": [
+      "Zendesk_Search_Users_Tool(query: 'string') -> application/json",
+      "application/json: List of users payload"
+    ],
+    "summarize": false
+  },
+  "portia:zendesk:users:show": {
+    "id": "portia:zendesk:users:show",
+    "name": "Zendesk Show User Tool",
+    "description": "Returns information about a specific user in Zendesk.",
+    "output_schema": [
+      "Zendesk_Show_User_Tool(user_id: 'integer') -> application/json",
+      "application/json: User data payload"
+    ],
+    "summarize": false
+  }
+}

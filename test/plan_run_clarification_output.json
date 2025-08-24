@@ -1,0 +1,34 @@
+{
+  "id": "prun-9ba0f239-58fa-4395-9002-1680887a9173",
+  "plan_id": "plan-ebaa9055-55cb-4e15-adfb-1f31dd849bc0",
+  "current_step_index": 0,
+  "state": "NEED_CLARIFICATION",
+  "end_user_id": "portia:default_user",
+  "outputs": {
+    "clarifications": [
+      {
+        "id": "clar-e711b3dd-48c9-442e-896a-28d51d10b8b4",
+        "plan_run_id": "prun-9ba0f239-58fa-4395-9002-1680887a9173",
+        "category": "Multiple Choice",
+        "response": null,
+        "step": 0,
+        "user_guidance": "Could not retrieve issues for 'Njan-Sony/comingsoon-'. Did you mean one of these?",
+        "resolved": false,
+        "source": null,
+        "argument_name": "repo",
+        "options": [
+          "None/comingsoon-otherWeb",
+          "None/comingsoon-technopreneur"
+        ]
+      }
+    ],
+    "step_outputs": {
+      "$bug_issues": {
+        "value": "[{\"id\": \"clar-e711b3dd-48c9-442e-896a-28d51d10b8b4\", \"plan_run_id\": \"prun-9ba0f239-58fa-4395-9002-1680887a9173\", \"category\": \"Multiple Choice\", \"response\": null, \"step\": 0, \"user_guidance\": \"Could not retrieve issues for 'Njan-Sony/comingsoon-'. Did you mean one of these?\", \"resolved\": false, \"source\": null, \"argument_name\": \"repo\", \"options\": [\"None/comingsoon-otherWeb\", \"None/comingsoon-technopreneur\"]}]",
+        "summary": "[{\"id\": \"clar-e711b3dd-48c9-442e-896a-28d51d10b8b4\", \"plan_run_id\": \"prun-9ba0f239-58fa-4395-9002-1680887a9173\", \"category\": \"Multiple Choice\", \"response\": null, \"step\": null, \"user_guidance\": \"Could not retrieve issues for 'Njan-Sony/comingsoon-'. Did you mean one of these?\", \"resolved\": false, \"source\": null, \"argument_name\": \"repo\", \"options\": [\"None/comingsoon-otherWeb\", \"None/comingsoon-technopreneur\"]}]"
+      }
+    },
+    "final_output": null
+  },
+  "plan_run_inputs": {}
+}
